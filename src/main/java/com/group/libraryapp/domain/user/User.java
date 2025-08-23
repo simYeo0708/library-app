@@ -3,11 +3,17 @@ package com.group.libraryapp.domain.user;
 import com.group.libraryapp.domain.user.loanhistory.UserLoanHistory;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
 import java.util.ArrayList;
 import java.util.List;
 
 
 @Entity
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Getter
 public class User {
 
     @Id //primary key로 간주
@@ -22,7 +28,7 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<UserLoanHistory> userLoanHistories = new ArrayList<>();
 
-    protected User(){}  // JPA에서는 기본생성자가 필수!
+    //protected User(){}  // JPA에서는 기본생성자가 필수!
 
     public User(String name, Integer age) {
         if(name == null || name.isBlank()){
@@ -30,18 +36,6 @@ public class User {
         }
         this.name = name;
         this.age = age;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public Integer getAge() {
-        return age;
-    }
-
-    public Long getId() {
-        return id;
     }
 
     public void updateName(String name){
