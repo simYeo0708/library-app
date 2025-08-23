@@ -8,7 +8,6 @@ import java.util.List;
 
 
 @Entity
-@Table(name="user")
 public class User {
 
     @Id //primary key로 간주
