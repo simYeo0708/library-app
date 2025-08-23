@@ -2,7 +2,7 @@ package com.group.libraryapp.domain.user;
 
 import com.group.libraryapp.domain.user.loanhistory.UserLoanHistory;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -53,7 +53,7 @@ public class User {
 
     public void returnBook(String bookName){
         UserLoanHistory targetHistory = this.userLoanHistories.stream()
-                .filter(history -> history.getBookName().equals(bookName))
+                .filter(history -> history.getBookName().equals(bookName) && !history.isReturn())
                 .findFirst()
                 .orElseThrow(IllegalArgumentException::new);
         targetHistory.doReturn();

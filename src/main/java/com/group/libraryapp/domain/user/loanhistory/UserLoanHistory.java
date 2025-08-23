@@ -2,7 +2,7 @@ package com.group.libraryapp.domain.user.loanhistory;
 
 import com.group.libraryapp.domain.user.User;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 public class UserLoanHistory {
@@ -33,5 +33,9 @@ public class UserLoanHistory {
 
     public String getBookName() {
         return bookName;
+    }
+
+    public boolean isReturn() {
+        return isReturn;
     }
 }
