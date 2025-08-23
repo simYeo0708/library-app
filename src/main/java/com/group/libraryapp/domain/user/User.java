@@ -13,7 +13,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY) //primary key를 자동 생성하는 의미, IDENTITY == auto_increment
     private Long id = null;
 
-    @Column(nullable = false, length = 20) //name varchar(20)
+    @Column(nullable = false) //name varchar(20)
     private String name;
 
     private Integer age;
